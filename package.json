@@ -1,0 +1,78 @@
+{
+  "name": "tebex-render",
+  "displayName": "Tebex Render",
+  "description": "Run Tebex Render locally with hot reload.",
+  "version": "0.0.1",
+  "publisher": "CharStudios",
+  "private": true,
+  "type": "commonjs",
+  "main": "./extension.js",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "keywords": [
+    "tebex",
+    "twig",
+    "theme",
+    "renderer"
+  ],
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:tebexRender.startServer",
+    "onCommand:tebexRender.stopServer",
+    "onCommand:tebexRender.restartServer",
+    "onCommand:tebexRender.toggleDebug"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "tebexRender.startServer",
+        "title": "Tebex Render: Start Server"
+      },
+      {
+        "command": "tebexRender.stopServer",
+        "title": "Tebex Render: Stop Server"
+      },
+      {
+        "command": "tebexRender.restartServer",
+        "title": "Tebex Render: Restart Server"
+      },
+      {
+        "command": "tebexRender.toggleDebug",
+        "title": "Tebex Render: Turn Debugging On/Off"
+      }
+    ],
+    "configuration": {
+      "title": "Tebex Render",
+      "properties": {
+        "tebexRender.port": {
+          "type": "number",
+          "default": 3002,
+          "description": "Port to run the server on."
+        }
+      }
+    }
+  },
+  "files": [
+    "extension.js",
+    "server.js",
+    "README.md"
+  ],
+  "scripts": {
+    "start": "nodemon server.js",
+    "vscode:package": "vsce package",
+    "vscode:publish": "vsce publish",
+    "vscode:publish:minor": "vsce publish minor",
+    "vscode:publish:patch": "vsce publish patch"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "twig": "^1.17.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14",
+    "vsce": "^3.0.0"
+  }
+}
